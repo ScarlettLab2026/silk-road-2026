@@ -2,8 +2,8 @@
   "meta": {
     "title": "丝绸之路知识图谱",
     "title_en": "Silk Road Knowledge Graph",
-    "version": "1.19.0",
-    "last_updated": "2026-08-15",
+    "version": "1.19.2",
+    "last_updated": "2026-09-05",
     "description": "一个关于丝绸之路的结构化开放数据集，涵盖城市、人物、物产、事件四大类实体及其关联关系。",
     "description_en": "An open structured dataset about the Silk Road, covering cities, figures, goods, and events and their interconnections."
   },
@@ -1563,6 +1563,28 @@
         "description": "蒙古语意为「五城」，东察合台汗国（蒙兀儿斯坦）的都城。陈诚使团在此觐见马哈木王，是明代丝路进入中亚前的最后一座大城。",
         "description_en": "Meaning 'Five Cities' in Mongolian, it was the capital of the Eastern Chagatai Khanate (Moghulistan). Chen Cheng's embassy paid respects to Muhammad Khan here, the last great city before entering Central Asia on the Ming Silk Road.",
         "significance": 3
+      },
+      {
+        "id": "dayuan",
+        "name": "大宛",
+        "name_en": "Dayuan",
+        "modern_name": "费尔干纳",
+        "modern_name_en": "Ferghana",
+        "country": "乌兹别克斯坦",
+        "country_en": "Uzbekistan",
+        "lat": 40.38,
+        "lng": 71.78,
+        "era": "西汉 — 唐",
+        "dynasties": [
+          "西汉",
+          "东汉",
+          "唐"
+        ],
+        "role": "汗血宝马产地",
+        "role_en": "Home of the Ferghana Horse",
+        "description": "费尔干纳盆地的古国，以出产汗血宝马闻名。张骞通西域后为汉人所知，汉武帝为求宝马两度遣李广利远征，破贰师城得善马。",
+        "description_en": "An ancient kingdom in the Ferghana Valley, famed for the 'blood-sweating' horses. Known to the Han after Zhang Qian's expedition; Emperor Wu sent Li Guangli on two campaigns to obtain the horses, breaking the capital Ershi to bring back fine mounts.",
+        "significance": 3
       }
     ],
     "figures": [
@@ -1883,6 +1905,18 @@
         "description": "明代外交使节，字子鲁，江西吉水人。永乐年间五次出使西域，三次抵达帖木儿帝国都城哈烈（赫拉特），穿越嘉峪关、哈密、吐鲁番、别失八里、撒马尔罕。归国后著《西域行程记》《西域番国志》，是明代陆上丝绸之路最重要的官方使者。",
         "description_en": "Ming dynasty envoy from Jishui, Jiangxi. He went on five missions to the Western Regions during the Yongle reign, three times reaching Herat, the capital of the Timurid Empire, crossing Jiayuguan, Hami, Turpan, Beshbaliq and Samarkand. His 'Itinerary to the Western Regions' and 'Records of the Western Countries' made him the Ming dynasty's foremost overland Silk Road envoy.",
         "significance": 4
+      },
+      {
+        "id": "li-guangli",
+        "name": "李广利",
+        "name_en": "Li Guangli",
+        "type": "将领",
+        "type_en": "General",
+        "era": "西汉",
+        "era_range": "西汉武帝朝",
+        "description": "汉武帝时期将领，号贰师将军。公元前104年率军首征大宛求汗血宝马未果，公元前101年再征大宛，破其国都贰师城，获汗血宝马数千匹而还。",
+        "description_en": "A Western Han general under Emperor Wu, styled 'General of Ershi.' His 104 BC first expedition against Dayuan (Ferghana) for the 'blood-sweating' horses failed; a second campaign in 101 BC broke the capital Ershi and returned with thousands of the famed horses.",
+        "significance": 3
       }
     ],
     "goods": [
@@ -6233,6 +6267,30 @@
       "target": "herat",
       "relation": "帖木儿帝国双都",
       "relation_en": "Twin Timurid capitals"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "li-guangli",
+      "relation": "派遣",
+      "relation_en": "Dispatched"
+    },
+    {
+      "source": "li-guangli",
+      "target": "dayuan",
+      "relation": "远征",
+      "relation_en": "Expedition Against"
+    },
+    {
+      "source": "horses",
+      "target": "dayuan",
+      "relation": "原产地",
+      "relation_en": "Origin of"
+    },
+    {
+      "source": "an-lushan",
+      "target": "samarkand",
+      "relation": "粟特血统",
+      "relation_en": "Sogdian Ancestry"
     }
   ],
   "routes": [

@@ -1,0 +1,11 @@
+{
+  "reason": "frontier #1 = 安禄山(deg2,sig4)。勾选第1条：补上「粟特血统」边，让其 description 里已写明的粟特身份在图上可遍历。",
+  "add_edges": [
+    {
+      "source": "an-lushan",
+      "target": "samarkand",
+      "relation": "粟特血统",
+      "relation_en": "Sogdian Ancestry"
+    }
+  ]
+}

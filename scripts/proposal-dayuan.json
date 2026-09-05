@@ -1,0 +1,63 @@
+{
+  "reason": "horses(西域良马)的 origin 字段已写「费尔干纳(大宛)」，但图上缺大宛城市节点与远征大宛的李广利。补上：+1城 +1人物 +3边",
+  "add_nodes": {
+    "figures": [
+      {
+        "id": "li-guangli",
+        "name": "李广利",
+        "name_en": "Li Guangli",
+        "type": "将领",
+        "type_en": "General",
+        "era": "西汉",
+        "era_range": "西汉武帝朝",
+        "description": "汉武帝时期将领，号贰师将军。公元前104年率军首征大宛求汗血宝马未果，公元前101年再征大宛，破其国都贰师城，获汗血宝马数千匹而还。",
+        "description_en": "A Western Han general under Emperor Wu, styled 'General of Ershi.' His 104 BC first expedition against Dayuan (Ferghana) for the 'blood-sweating' horses failed; a second campaign in 101 BC broke the capital Ershi and returned with thousands of the famed horses.",
+        "significance": 3
+      }
+    ],
+    "cities": [
+      {
+        "id": "dayuan",
+        "name": "大宛",
+        "name_en": "Dayuan",
+        "modern_name": "费尔干纳",
+        "modern_name_en": "Ferghana",
+        "country": "乌兹别克斯坦",
+        "country_en": "Uzbekistan",
+        "lat": 40.38,
+        "lng": 71.78,
+        "era": "西汉 — 唐",
+        "dynasties": [
+          "西汉",
+          "东汉",
+          "唐"
+        ],
+        "role": "汗血宝马产地",
+        "role_en": "Home of the Ferghana Horse",
+        "description": "费尔干纳盆地的古国，以出产汗血宝马闻名。张骞通西域后为汉人所知，汉武帝为求宝马两度遣李广利远征，破贰师城得善马。",
+        "description_en": "An ancient kingdom in the Ferghana Valley, famed for the 'blood-sweating' horses. Known to the Han after Zhang Qian's expedition; Emperor Wu sent Li Guangli on two campaigns to obtain the horses, breaking the capital Ershi to bring back fine mounts.",
+        "significance": 3
+      }
+    ]
+  },
+  "add_edges": [
+    {
+      "source": "emperor-wu",
+      "target": "li-guangli",
+      "relation": "派遣",
+      "relation_en": "Dispatched"
+    },
+    {
+      "source": "li-guangli",
+      "target": "dayuan",
+      "relation": "远征",
+      "relation_en": "Expedition Against"
+    },
+    {
+      "source": "horses",
+      "target": "dayuan",
+      "relation": "原产地",
+      "relation_en": "Origin of"
+    }
+  ]
+}
