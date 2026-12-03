@@ -168,6 +168,134 @@ def figure_context(graph, fid):
     return fig, edges, unconnected, name
 
 
+# ---------- export-vault ----------
+CAT_DIR = {"cities": "城市", "figures": "人物", "goods": "物产", "events": "事件"}
+CAT_SINGULAR = {"cities": "city", "figures": "figure", "goods": "goods", "events": "event"}
+
+# 正文「基本信息」的中文标签映射
+BODY_LABELS = {
+    "figures": [("type", "身份"), ("era", "时代"), ("era_range", "生卒")],
+    "cities": [("modern_name", "现代名"), ("country", "国家"), ("era", "时代"), ("role", "角色")],
+    "goods": [("category", "类别"), ("origin", "原产地"), ("direction", "方向")],
+    "events": [("display_year", "时间"), ("dynasty", "朝代")],
+}
+# frontmatter 的字段（ASCII 键，便于 Dataview 查询）
+FM_KEYS = {
+    "cities": ["country", "era", "role", "lat", "lng"],
+    "figures": ["era", "era_range"],
+    "goods": ["category", "origin", "direction"],
+    "events": ["year", "display_year", "dynasty"],
+}
+
+
+def _yaml_val(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
+        return str(v)
+    if isinstance(v, list):
+        return "[" + ", ".join(_yaml_val(x) for x in v) + "]"
+    return '"' + str(v).replace('"', '\\"') + '"'
+
+
+def _safe_name(name):
+    import re
+    return re.sub(r'[\\/:*?"<>|]', "_", name)
+
+
+def export_vault(graph, out_dir):
+    import os
+    nodes = graph["nodes"]
+    id2node = {n["id"]: (cat, n) for cat in NODE_CATEGORIES for n in nodes.get(cat, [])}
+
+    adj = {}
+    for e in graph.get("edges", []):
+        adj.setdefault(e["source"], []).append((e["target"], e["relation"]))
+        adj.setdefault(e["target"], []).append((e["source"], e["relation"]))
+
+    # 分配文件名（跨全库去重，避免同名节点冲突）
+    used, filename, conflicts = {}, {}, []
+    for cat in NODE_CATEGORIES:
+        for n in nodes.get(cat, []):
+            base = _safe_name(n["name"])
+            if base in used and used[base] != n["id"]:
+                base = f"{base}（{CAT_DIR[cat]}）"
+                conflicts.append((used.get(base), n["id"]))
+            used[base] = n["id"]
+            filename[n["id"]] = base
+
+    def render(nid):
+        cat, n = id2node[nid]
+        L = []
+        # frontmatter
+        L.append("---")
+        L.append(f"type: {CAT_SINGULAR[cat]}")
+        L.append(f"id: {_yaml_val(n['id'])}")
+        for k in FM_KEYS[cat]:
+            if n.get(k) not in (None, "", []):
+                L.append(f"{k}: {_yaml_val(n[k])}")
+        if n.get("significance") is not None:
+            L.append(f"significance: {n['significance']}")
+        L.append("---")
+        L.append("")
+        L.append(f"# {n['name']}")
+        L.append("")
+        if n.get("description"):
+            L.append(f"> {n['description']}")
+            L.append("")
+
+        attrs = []
+        for k, label in BODY_LABELS[cat]:
+            if n.get(k) not in (None, "", []):
+                v = "、".join(n[k]) if isinstance(n[k], list) else n[k]
+                attrs.append(f"- **{label}**：{v}")
+        if attrs:
+            L.append("## 基本信息")
+            L.extend(attrs)
+            L.append("")
+
+        rels = adj.get(nid, [])
+        if rels:
+            L.append("## 关联")
+            L.append("")
+            groups = {}
+            for other_id, rel in rels:
+                ocat = id2node[other_id][0]
+                groups.setdefault(CAT_DIR[ocat], []).append((other_id, rel))
+            for g in ["人物", "城市", "物产", "事件"]:
+                if g in groups:
+                    L.append(f"### {g}")
+                    for other_id, rel in sorted(groups[g], key=lambda x: x[1]):
+                        L.append(f"- [[{filename[other_id]}]] · {rel}")
+                    L.append("")
+        return "\n".join(L).rstrip() + "\n"
+
+    # 写页面
+    for cat in NODE_CATEGORIES:
+        d = os.path.join(out_dir, CAT_DIR[cat])
+        os.makedirs(d, exist_ok=True)
+        for n in nodes.get(cat, []):
+            with open(os.path.join(d, filename[n["id"]] + ".md"), "w", encoding="utf-8") as f:
+                f.write(render(n["id"]))
+
+    # 总览 MOC
+    meta = graph["meta"]
+    lines = ["# 丝绸之路知识库", ""]
+    lines.append(f"> 自动生成自 data/silk-road.json · v{meta.get('version')} · {meta.get('last_updated')}")
+    lines.append("")
+    for cat in NODE_CATEGORIES:
+        items = sorted(nodes.get(cat, []), key=lambda n: (-n.get("significance", 0), n["name"]))
+        links = "　".join(f"[[{filename[n['id']]}]]" for n in items)
+        lines.append(f"## {CAT_DIR[cat]}（{len(items)}）")
+        lines.append("")
+        lines.append(links)
+        lines.append("")
+    with open(os.path.join(out_dir, "总览.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines).rstrip() + "\n")
+
+    return conflicts
+
+
 # ---------- apply ----------
 def apply(graph, proposal):
     """原子合并提案。任何预检失败都不动图，返回 (errors, warnings, summary)。"""
@@ -233,6 +361,9 @@ def main():
     pp = sub.add_parser("propose", help="生成某人物的生长卡（供写提案参考）")
     pp.add_argument("--figure", required=True, help="人物 id")
 
+    ev = sub.add_parser("export-vault", help="从 JSON 生成 Obsidian vault（人物页 + 双链）")
+    ev.add_argument("--out", default="vault", help="输出目录（默认 vault/）")
+
     ap = sub.add_parser("apply", help="应用增长提案")
     ap.add_argument("--proposal", required=True, help="提案 JSON 路径")
     ap.add_argument("--dry-run", action="store_true", help="只预检不落盘")
@@ -277,6 +408,16 @@ def main():
             shown = ", ".join(f"{nm}({sig})" for sig, i, nm in cands[:12])
             tail = f" …共{len(cands)}" if len(cands) > 12 else ""
             print(f"  [{cat}] {shown}{tail}")
+
+    elif a.cmd == "export-vault":
+        conflicts = export_vault(graph, a.out)
+        for c in conflicts:
+            print(f"⚠ 同名节点已重命名: {c}")
+        import os
+        counts = {CAT_DIR[c]: len(graph["nodes"].get(c, [])) for c in NODE_CATEGORIES}
+        print(f"✓ 已生成 Obsidian vault → {a.out}/")
+        print(f"  人物{counts['人物']} · 城市{counts['城市']} · 物产{counts['物产']} · 事件{counts['事件']} · 总览 1")
+        print("  提示：用 Obsidian 打开该目录即可看到双链图；Git 记录每次变更")
 
     elif a.cmd == "apply":
         proposal = json.load(open(a.proposal, encoding="utf-8"))

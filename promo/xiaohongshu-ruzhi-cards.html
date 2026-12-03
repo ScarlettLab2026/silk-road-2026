@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新手入职 · 7个保命技能 · 小红书卡片</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #1e2433;
+  --ink-soft: rgba(30,36,51,0.64);
+  --ink-faint: rgba(30,36,51,0.40);
+  --paper: #f7f4ee;
+  --paper-2: #f1ece2;
+  --teal: #0e7a6b;
+  --teal-soft: rgba(14,122,107,0.10);
+  --teal-line: rgba(14,122,107,0.18);
+  --amber: #f2a93b;
+  --amber-soft: rgba(242,169,59,0.16);
+  --amber-line: rgba(242,169,59,0.30);
+}
+
+body {
+  background: #e9e3d8;
+  font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; padding: 4px;
+}
+
+.card {
+  width: 1080px; max-width: 100vw;
+  aspect-ratio: 9 / 16; max-height: 100vh;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #fbf9f4 0%, var(--paper) 55%, var(--paper-2) 100%);
+  color: var(--ink);
+}
+
+/* shared texture */
+.card .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+.card .blob.b1 { width: 560px; height: 560px; top: -180px; right: -180px; background: var(--teal-soft); }
+.card .blob.b2 { width: 340px; height: 340px; bottom: -120px; left: -120px; background: var(--amber-soft); }
+.card .dots {
+  position: absolute; top: 120px; left: 70px; width: 120px; height: 120px;
+  background-image: radial-gradient(rgba(30,36,51,0.14) 1.5px, transparent 1.5px);
+  background-size: 18px 18px; opacity: 0.5;
+}
+
+.card .card-num {
+  position: absolute; top: 52px; right: 60px; z-index: 10;
+  font-size: 0.85rem; color: var(--ink-faint); letter-spacing: 0.18em; font-weight: 600;
+}
+.card .card-footer {
+  position: absolute; bottom: 50px; left: 0; right: 0; text-align: center; z-index: 10;
+  font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.12em;
+}
+
+/* ═══════════ content card (flex, fills height) ═══════════ */
+.content {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 104px 80px 92px; text-align: center;
+}
+.content .eyebrow {
+  padding: 9px 24px; border-radius: 999px;
+  background: var(--teal-soft); border: 1px solid var(--teal-line);
+  color: var(--teal); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.24em;
+}
+.content .emoji {
+  font-size: 6.5rem; line-height: 1; z-index: 2; margin-top: 50px;
+  filter: drop-shadow(0 16px 34px rgba(30,36,51,0.14));
+}
+.content .big-num {
+  position: absolute; top: 250px; right: 80px;
+  font-size: 8rem; font-weight: 900; color: rgba(14,122,107,0.08);
+  letter-spacing: -0.03em; font-family: "Georgia", serif; line-height: 1; z-index: 1;
+}
+.content .title {
+  margin-top: 38px; font-size: 3.3rem; font-weight: 900; color: var(--ink);
+  letter-spacing: 0.02em; line-height: 1.22;
+}
+.content .subtitle {
+  margin-top: 20px; font-size: 1.35rem; color: var(--teal);
+  font-weight: 700; letter-spacing: 0.08em;
+}
+.content .rule {
+  margin-top: 32px; width: 64px; height: 4px; border-radius: 2px; background: var(--amber);
+}
+.content .body {
+  margin-top: 32px; font-size: 1.28rem; color: var(--ink-soft);
+  letter-spacing: 0.02em; line-height: 2.0;
+}
+.content .body strong { color: var(--ink); font-weight: 800; }
+.content .tipbox {
+  margin-top: 44px; align-self: stretch;
+  background: rgba(255,255,255,0.78); border: 1px solid var(--teal-line);
+  border-radius: 20px; padding: 26px 32px;
+}
+.content .tipbox .tip-label {
+  font-size: 0.8rem; font-weight: 800; color: var(--amber); letter-spacing: 0.2em; margin-bottom: 10px;
+}
+.content .tipbox .tip-text {
+  font-size: 1.12rem; color: var(--ink); line-height: 1.9; letter-spacing: 0.02em;
+}
+.content .takeaway {
+  margin-top: 40px; align-self: stretch;
+  display: flex; align-items: center; gap: 16px;
+  background: var(--amber-soft); border: 1px solid var(--amber-line);
+  border-radius: 18px; padding: 20px 28px;
+}
+.content .takeaway .tk-icon { font-size: 1.6rem; line-height: 1; }
+.content .takeaway .tk-text {
+  font-size: 1.14rem; color: var(--ink); font-weight: 700; letter-spacing: 0.02em;
+  text-align: left; line-height: 1.6;
+}
+
+/* ═══════════ Cover ═══════════ */
+.cover { background: linear-gradient(180deg, #0e7a6b 0%, #0c6a5d 24%, #0a5a50 46%, #0a5a50 58%, #f7f4ee 58%, #f1ece2 100%); }
+.cover .cover-blob { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.07); }
+.cover .cover-blob.cb1 { width: 520px; height: 520px; top: -160px; right: -140px; }
+.cover .cover-blob.cb2 { width: 300px; height: 300px; top: 170px; left: -120px; }
+.cover .cover-kicker {
+  position: absolute; top: 148px; left: 50%; transform: translateX(-50%);
+  padding: 10px 26px; border-radius: 999px;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+  color: #eaf6f3; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.26em;
+}
+.cover .cover-emoji {
+  position: absolute; top: 244px; left: 50%; transform: translateX(-50%);
+  font-size: 8.2rem; line-height: 1;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.28));
+}
+.cover .cover-title {
+  position: absolute; top: 500px; left: 80px; right: 80px;
+  text-align: center; color: #ffffff;
+  font-size: 4.1rem; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2;
+}
+.cover .cover-title .accent { color: #ffd28a; }
+.cover .cover-sub {
+  position: absolute; top: 684px; left: 100px; right: 100px;
+  text-align: center; color: rgba(234,246,243,0.86);
+  font-size: 1.45rem; letter-spacing: 0.14em;
+}
+.cover .cover-bottom {
+  position: absolute; top: 1210px; left: 96px; right: 96px;
+  text-align: center; color: var(--ink-soft); font-size: 1.3rem; line-height: 1.9; letter-spacing: 0.02em;
+}
+.cover .cover-bottom strong { color: var(--teal); }
+.cover .preview {
+  position: absolute; top: 1410px; left: 96px; right: 96px;
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+}
+.cover .preview .pv {
+  padding: 10px 20px; border-radius: 999px;
+  background: rgba(255,255,255,0.85); border: 1px solid rgba(14,122,107,0.12);
+  font-size: 0.95rem; font-weight: 700; color: var(--teal); letter-spacing: 0.02em;
+}
+.cover .preview .pv .no { color: var(--amber); margin-right: 6px; font-weight: 900; }
+.cover .hint {
+  position: absolute; top: 1585px; left: 0; right: 0;
+  text-align: center; color: var(--ink-faint); font-size: 0.98rem; letter-spacing: 0.08em;
+}
+
+/* ═══════════ final CTA card (flex) ═══════════ */
+.cta {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 104px 80px 92px; text-align: center;
+}
+.cta .cta-frame {
+  align-self: stretch;
+  background: rgba(255,255,255,0.85); border: 1px solid var(--teal-line);
+  border-radius: 28px; padding: 52px 44px;
+  box-shadow: 0 16px 60px rgba(30,36,51,0.06);
+}
+.cta .cta-emoji { font-size: 4.2rem; line-height: 1; margin-bottom: 22px; }
+.cta .cta-title {
+  font-size: 2.4rem; font-weight: 900; color: var(--teal); letter-spacing: 0.04em; margin-bottom: 16px;
+}
+.cta .cta-desc {
+  font-size: 1.18rem; color: var(--ink-soft); line-height: 1.9; letter-spacing: 0.02em;
+}
+.cta .cta-desc strong { color: var(--ink); font-weight: 800; }
+.cta .save-chip {
+  margin-top: 46px;
+  padding: 16px 38px; border-radius: 999px;
+  background: var(--amber); color: #fff;
+  font-size: 1.2rem; font-weight: 800; letter-spacing: 0.1em;
+  box-shadow: 0 10px 30px rgba(242,169,59,0.35);
+}
+.cta .tag-cloud {
+  margin-top: auto; padding-top: 30px;
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+}
+.cta .tag {
+  font-size: 0.8rem; padding: 7px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.8); color: var(--ink-soft);
+  border: 1px solid rgba(30,36,51,0.08);
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  z-index: 9999; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  background: rgba(247,244,238,0.95); padding: 8px 14px; border-radius: 20px;
+  border: 1px solid var(--teal-line);
+}
+.toolbar button {
+  padding: 5px 10px; border-radius: 12px; border: 1px solid var(--teal-line);
+  background: rgba(255,255,255,0.9); color: var(--ink-soft); cursor: pointer;
+  font-size: 0.68rem; transition: all 0.2s; font-family: inherit;
+}
+.toolbar button:hover { background: var(--teal-soft); color: var(--teal); }
+.toolbar button.active { background: var(--teal); color: #fff; border-color: var(--teal); font-weight: 700; }
+
+@media (max-width: 700px) {
+  .content .title { font-size: 2.4rem; }
+  .cover .cover-title { font-size: 2.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="scrollToCard(0)">1·封面</button>
+  <button onclick="scrollToCard(1)">2·介绍</button>
+  <button onclick="scrollToCard(2)">3·记人</button>
+  <button onclick="scrollToCard(3)">4·提问</button>
+  <button onclick="scrollToCard(4)">5·日报</button>
+  <button onclick="scrollToCard(5)">6·1:1</button>
+  <button onclick="scrollToCard(6)">7·SOP</button>
+  <button onclick="scrollToCard(7)">8·确认</button>
+</div>
+
+<!-- ═══ 1 · 封面 ═══ -->
+<div class="card cover">
+  <div class="cover-blob cb1"></div>
+  <div class="cover-blob cb2"></div>
+  <div class="card-num">1 / 8</div>
+  <div class="cover-kicker">职场新人 · 入职保命指南</div>
+  <div class="cover-emoji">💼</div>
+  <div class="cover-title">新手入职<br><span class="accent">7个保命技能</span></div>
+  <div class="cover-sub">试用期不被刷掉</div>
+  <div class="cover-bottom">
+    别只顾着埋头干活，决定你能不能留下来的<br>
+    往往是这些<strong>看不见的细节</strong>
+  </div>
+  <div class="preview">
+    <span class="pv"><span class="no">①</span>自我介绍</span>
+    <span class="pv"><span class="no">②</span>记人名</span>
+    <span class="pv"><span class="no">③</span>带方案提问</span>
+    <span class="pv"><span class="no">④</span>日报先行</span>
+    <span class="pv"><span class="no">⑤</span>主动1:1</span>
+    <span class="pv"><span class="no">⑥</span>写SOP</span>
+    <span class="pv"><span class="no">⑦</span>卡住就问</span>
+  </div>
+  <div class="hint">👈 左右划动 · 共 8 张图</div>
+  <div class="card-footer" style="color:rgba(255,255,255,0.5)">收藏起来 · 入职前再翻一遍</div>
+</div>
+
+<!-- ═══ 2 · 技能1 · 自我介绍 ═══ -->
+<div class="card content">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">2 / 8</div>
+  <div class="big-num">1</div>
+  <div class="eyebrow">技能 01</div>
+  <div class="emoji">📢</div>
+  <div class="title">30秒自我介绍</div>
+  <div class="subtitle">别只说名字，要说你负责什么</div>
+  <div class="rule"></div>
+  <div class="body">让领导<strong>第一次就记住</strong>你负责什么<br>而不是只记住「来了个新人」</div>
+  <div class="tipbox">
+    <div class="tip-label">直接套用模板</div>
+    <div class="tip-text">「我是 XX，之前在 XX 做过 XX，接下来负责 XX，请多指教。」</div>
+  </div>
+  <div class="takeaway"><span class="tk-icon">💡</span><span class="tk-text">别人记住你「负责什么」，才会找你做什么</span></div>
+  <div class="card-footer">第一印象 · 决定别人怎么带你</div>
+</div>
+
+<!-- ═══ 3 · 技能2 · 记人名 ═══ -->
+<div class="card content">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">3 / 8</div>
+  <div class="big-num">2</div>
+  <div class="eyebrow">技能 02</div>
+  <div class="emoji">👥</div>
+  <div class="title">3天记全人名</div>
+  <div class="subtitle">叫不上名字，活就推不动</div>
+  <div class="rule"></div>
+  <div class="body">谁<strong>带你</strong>，谁是你<strong>直接汇报</strong>的领导<br>谁是能<strong>拍板</strong>的人</div>
+  <div class="tipbox">
+    <div class="tip-label">3天要记住</div>
+    <div class="tip-text">师傅 / mentor · 直属领导 · 关键决策人 · 常对接同事</div>
+  </div>
+  <div class="takeaway"><span class="tk-icon">💡</span><span class="tk-text">叫对名字是尊重，叫全架构是生存</span></div>
+  <div class="card-footer">组织架构 · 心里要有一张图</div>
+</div>
+
+<!-- ═══ 4 · 技能3 · 带方案提问 ═══ -->
+<div class="card content">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">4 / 8</div>
+  <div class="big-num">3</div>
+  <div class="eyebrow">技能 03</div>
+  <div class="emoji">💬</div>
+  <div class="title">带方案提问</div>
+  <div class="subtitle">给选择题，别给问答题</div>
+  <div class="rule"></div>
+  <div class="body">领导要的是<strong>选择题</strong>，不是问答题<br>「我不会」是最没信息量的话</div>
+  <div class="tipbox">
+    <div class="tip-label">换个说法</div>
+    <div class="tip-text">✗ 这个怎么做？<br>✓ 我查到是 A，打算按 B 做，对吗？</div>
+  </div>
+  <div class="takeaway"><span class="tk-icon">💡</span><span class="tk-text">带方案的提问，才值得被认真回答</span></div>
+  <div class="card-footer">提问质量 · 暴露思考深度</div>
+</div>
+
+<!-- ═══ 5 · 技能4 · 日报 ═══ -->
+<div class="card content">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">5 / 8</div>
+  <div class="big-num">4</div>
+  <div class="eyebrow">技能 04</div>
+  <div class="emoji">📊</div>
+  <div class="title">日报结果先行</div>
+  <div class="subtitle">先结论，再过程，用数据</div>
+  <div class="rule"></div>
+  <div class="body">领导没时间<strong>猜</strong>你干了什么<br>流水账只会让人觉得你在凑字数</div>
+  <div class="tipbox">
+    <div class="tip-label">一句话结构</div>
+    <div class="tip-text">结论 → 进展 → 风险 → 明天计划（能写数字就写数字）</div>
+  </div>
+  <div class="takeaway"><span class="tk-icon">💡</span><span class="tk-text">日报不是交作业，是帮领导省时间</span></div>
+  <div class="card-footer">日报周报 · 是给领导省时间</div>
+</div>
+
+<!-- ═══ 6 · 技能5 · 1:1 ═══ -->
+<div class="card content">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">6 / 8</div>
+  <div class="big-num">5</div>
+  <div class="eyebrow">技能 05</div>
+  <div class="emoji">🤝</div>
+  <div class="title">主动约一次 1:1</div>
+  <div class="subtitle">第一周就要一次反馈</div>
+  <div class="rule"></div>
+  <div class="body"><strong>主动要反馈</strong>的人，进步最快<br>别等绩效面谈才知道自己哪里没做好</div>
+  <div class="tipbox">
+    <div class="tip-label">可以这样开口</div>
+    <div class="tip-text">「我上手这几天，哪里做得还行、哪里要改？」</div>
+  </div>
+  <div class="takeaway"><span class="tk-icon">💡</span><span class="tk-text">反馈是免费的加速器，不主动就得不到</span></div>
+  <div class="card-footer">第一周 · 主动约一次 15 分钟</div>
+</div>
+
+<!-- ═══ 7 · 技能6 · SOP ═══ -->
+<div class="card content">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">7 / 8</div>
+  <div class="big-num">6</div>
+  <div class="eyebrow">技能 06</div>
+  <div class="emoji">📒</div>
+  <div class="title">写下你的 SOP</div>
+  <div class="subtitle">你能上手快，团队才敢交活</div>
+  <div class="rule"></div>
+  <div class="body">把<strong>流程、账号、模板、对接人</strong>记下来<br>踩过的坑，写成自己的手册</div>
+  <div class="tipbox">
+    <div class="tip-label">一份手册记什么</div>
+    <div class="tip-text">账号权限 · 常用模板 · 关键流程 · 踩坑清单</div>
+  </div>
+  <div class="takeaway"><span class="tk-icon">💡</span><span class="tk-text">会总结的人，才扛得住更大的事</span></div>
+  <div class="card-footer">会总结 · 是你最大的护城河</div>
+</div>
+
+<!-- ═══ 8 · 技能7 + CTA ═══ -->
+<div class="card cta">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+  <div class="card-num">8 / 8</div>
+  <div class="cta-frame">
+    <div class="cta-emoji">⏰</div>
+    <div class="cta-title">卡住就确认</div>
+    <div class="cta-desc">
+      技能 07 · 30分钟卡壳，就开口问<br><br>
+      问错一次没关系，<strong>扛错一天才要命</strong>。<br>
+      别憋到下班才说「我没做完」。
+    </div>
+  </div>
+  <div class="save-chip">📌 收藏起来 · 入职前再翻一遍</div>
+  <div class="tag-cloud">
+    <span class="tag">#职场新人</span><span class="tag">#入职</span>
+    <span class="tag">#试用期</span><span class="tag">#职场技能</span>
+    <span class="tag">#新人必看</span><span class="tag">#打工人</span>
+    <span class="tag">#初入职场的我们</span>
+  </div>
+  <div class="card-footer">7个技能 · 愿你顺利度过试用期 ✨</div>
+</div>
+
+<script>
+function scrollToCard(idx) {
+  const cards = document.querySelectorAll('.card');
+  if (cards[idx]) cards[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = Array.from(document.querySelectorAll('.card')).indexOf(entry.target);
+      document.querySelectorAll('.toolbar button').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+    }
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
