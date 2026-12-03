@@ -606,6 +606,20 @@ function buildAllCards(DATA) {
     ]
   );
 
+  // 链17: 汉武帝开丝路
+  html += buildChainCard(
+    '汉武帝开丝路',
+    "Emperor Wu of Han Opens the Silk Road",
+    '汉武帝刘彻十六岁即位，在位五十四年。他派张骞出使西域凿空万里，任用霍去病夺取河西走廊并设河西四郡，又遣李广利远征大宛求汗血宝马，从长安到西域实质性地打通了丝绸之路的东段。汉旗西指，丝路由此而生。',
+    [
+      {id:'emperor-wu', name:'汉武帝刘彻', type:'figure', icon:'👑'},
+      {id:'zhang-qian', name:'张骞', type:'figure', icon:'👤'},
+      {id:'huoqubing', name:'霍去病', type:'figure', icon:'👤'},
+      {id:'wuwei', name:'武威', type:'city', icon:'🏙️'},
+      {id:'dayuan', name:'大宛', type:'city', icon:'🏙️'},
+    ]
+  );
+
 
   html += '</div>';
 
@@ -614,12 +628,12 @@ function buildAllCards(DATA) {
   const figCount = DATA.nodes.figures.filter(f => f.significance >= 4).length;
   const goodsCount = DATA.nodes.goods.filter(g => g.significance >= 4).length;
   const eventCount = DATA.nodes.events.filter(e => e.significance >= 4).length;
-  const total = cityCount + figCount + goodsCount + eventCount + 16;
+  const total = cityCount + figCount + goodsCount + eventCount + 17;
 
   html += `<div style="text-align:center;padding:32px;color:var(--accent);font-size:0.95rem">
     ✅ ${total} 张知识卡片准备完毕<br>
     <small style="color:var(--text-dim)">
-      🏙️ ${cityCount} 城市 · 👤 ${figCount} 人物 · 📦 ${goodsCount} 物产 · ⚡ ${eventCount} 事件 · 🔗 16 关系链
+      🏙️ ${cityCount} 城市 · 👤 ${figCount} 人物 · 📦 ${goodsCount} 物产 · ⚡ ${eventCount} 事件 · 🔗 17 关系链
     </small><br>
     <small style="color:var(--text-dim);margin-top:8px;display:block">
       💡 右键每张卡片 → 复制图片/截图 → 每天发一张到小红书/知乎

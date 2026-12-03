@@ -2,8 +2,8 @@
   "meta": {
     "title": "丝绸之路知识图谱",
     "title_en": "Silk Road Knowledge Graph",
-    "version": "1.19.2",
-    "last_updated": "2026-09-05",
+    "version": "1.20.0",
+    "last_updated": "2026-12-03",
     "description": "一个关于丝绸之路的结构化开放数据集，涵盖城市、人物、物产、事件四大类实体及其关联关系。",
     "description_en": "An open structured dataset about the Silk Road, covering cities, figures, goods, and events and their interconnections."
   },
@@ -1585,6 +1585,117 @@
         "description": "费尔干纳盆地的古国，以出产汗血宝马闻名。张骞通西域后为汉人所知，汉武帝为求宝马两度遣李广利远征，破贰师城得善马。",
         "description_en": "An ancient kingdom in the Ferghana Valley, famed for the 'blood-sweating' horses. Known to the Han after Zhang Qian's expedition; Emperor Wu sent Li Guangli on two campaigns to obtain the horses, breaking the capital Ershi to bring back fine mounts.",
         "significance": 3
+      },
+      {
+        "id": "wuwei",
+        "name": "武威",
+        "name_en": "Wuwei",
+        "modern_name": "武威",
+        "modern_name_en": "Wuwei",
+        "country": "中国",
+        "country_en": "China",
+        "lat": 37.9283,
+        "lng": 102.6382,
+        "era": "汉 — 元",
+        "dynasties": [
+          "汉",
+          "唐",
+          "宋",
+          "元"
+        ],
+        "role": "河西四郡之一",
+        "role_en": "One of the Four Hexi Commanderies",
+        "description": "河西走廊东段重镇，汉武帝所设河西四郡之一，后为凉州治所。丝绸、马匹在此中转，是丝路东出长安后的第一道重镇。",
+        "description_en": "A major town at the eastern Hexi Corridor and one of the four commanderies established by Emperor Wu, later the seat of Liangzhou. Silk and horses transited here — the first stronghold east of Chang'an on the Silk Road.",
+        "significance": 4
+      },
+      {
+        "id": "zhangye",
+        "name": "张掖",
+        "name_en": "Zhangye",
+        "modern_name": "张掖",
+        "modern_name_en": "Zhangye",
+        "country": "中国",
+        "country_en": "China",
+        "lat": 38.9289,
+        "lng": 100.4495,
+        "era": "汉 — 元",
+        "dynasties": [
+          "汉",
+          "唐",
+          "宋",
+          "元"
+        ],
+        "role": "河西四郡之一",
+        "role_en": "One of the Four Hexi Commanderies",
+        "description": "河西走廊中段重镇，得名「断匈奴之臂，张中国之掖」。汉武帝设郡，控扼南北交通，是丝路商队补给要地。",
+        "description_en": "A key town in the central Hexi Corridor, named for 'severing the Xiongnu's arm to spread China's flank.' Established by Emperor Wu, it commanded north-south routes and supplied Silk Road caravans.",
+        "significance": 4
+      },
+      {
+        "id": "jiuquan",
+        "name": "酒泉",
+        "name_en": "Jiuquan",
+        "modern_name": "酒泉",
+        "modern_name_en": "Jiuquan",
+        "country": "中国",
+        "country_en": "China",
+        "lat": 39.7355,
+        "lng": 98.4918,
+        "era": "汉 — 元",
+        "dynasties": [
+          "汉",
+          "唐",
+          "宋",
+          "元"
+        ],
+        "role": "河西四郡之一",
+        "role_en": "One of the Four Hexi Commanderies",
+        "description": "河西走廊西段重镇，传说霍去病将御酒倒入泉中与众将士同饮而得名。汉武帝设郡，西接敦煌，是通往西域的门户。",
+        "description_en": "A western Hexi Corridor town; legend says Huo Qubing poured imperial wine into a spring to share with his soldiers. Established by Emperor Wu, it bordered Dunhuang to the west as the gateway to the Western Regions.",
+        "significance": 4
+      },
+      {
+        "id": "yumenguan",
+        "name": "玉门关",
+        "name_en": "Yumen Pass",
+        "modern_name": "玉门关遗址",
+        "modern_name_en": "Yumen Pass (ruins)",
+        "country": "中国",
+        "country_en": "China",
+        "lat": 40.3536,
+        "lng": 93.8634,
+        "era": "西汉 — 唐",
+        "dynasties": [
+          "汉",
+          "唐"
+        ],
+        "role": "丝路西出关隘",
+        "role_en": "Western Gateway Pass",
+        "description": "敦煌西北的汉代关隘，因西域和田玉由此入关而得名。「春风不度玉门关」，出此关即入西域，是陆上丝路北道的象征起点。",
+        "description_en": "A Han-dynasty pass northwest of Dunhuang, named for the Khotan jade that entered China here. 'Spring wind never passes Yumen Pass' — beyond it lay the Western Regions; it marked the symbolic start of the northern Silk Road.",
+        "significance": 4
+      },
+      {
+        "id": "yangguan",
+        "name": "阳关",
+        "name_en": "Yangguan Pass",
+        "modern_name": "阳关遗址",
+        "modern_name_en": "Yangguan Pass (ruins)",
+        "country": "中国",
+        "country_en": "China",
+        "lat": 39.9281,
+        "lng": 94.0566,
+        "era": "西汉 — 唐",
+        "dynasties": [
+          "汉",
+          "唐"
+        ],
+        "role": "丝路南道关隘",
+        "role_en": "Southern Route Pass",
+        "description": "敦煌西南的汉代关隘，因在玉门关之南得名。「西出阳关无故人」，出此关走丝路南道，经楼兰、于阗入中亚。",
+        "description_en": "A Han-dynasty pass southwest of Dunhuang, named for lying south of Yumen Pass. 'West of Yangguan there are no old friends' — the southern Silk Road route began here, via Loulan and Khotan into Central Asia.",
+        "significance": 4
       }
     ],
     "figures": [
@@ -1917,6 +2028,18 @@
         "description": "汉武帝时期将领，号贰师将军。公元前104年率军首征大宛求汗血宝马未果，公元前101年再征大宛，破其国都贰师城，获汗血宝马数千匹而还。",
         "description_en": "A Western Han general under Emperor Wu, styled 'General of Ershi.' His 104 BC first expedition against Dayuan (Ferghana) for the 'blood-sweating' horses failed; a second campaign in 101 BC broke the capital Ershi and returned with thousands of the famed horses.",
         "significance": 3
+      },
+      {
+        "id": "huoqubing",
+        "name": "霍去病",
+        "name_en": "Huo Qubing",
+        "type": "将领",
+        "type_en": "General",
+        "era": "西汉",
+        "era_range": "公元前140 — 前117年",
+        "description": "汉武帝麾下青年名将，十八岁随军出征。前121年两次河西之战大破匈奴，夺取河西走廊，汉武帝据以设河西四郡，扫清了丝绸之路的咽喉通道。前119年漠北之战封狼居胥，二十四岁英年早逝。",
+        "description_en": "A young general under Emperor Wu, first campaigned at 18. His two Hexi campaigns in 121 BCE shattered the Xiongnu and won the Hexi Corridor, leading Emperor Wu to establish the four Hexi commanderies and clearing the Silk Road's throat passage. He died at 24.",
+        "significance": 4
       }
     ],
     "goods": [
@@ -2759,6 +2882,28 @@
         "dynasty": "明",
         "description": "明成祖永乐年间，陈诚奉命五次出使西域。永乐十二年（1414）与李暹、李达同行，从嘉峪关经哈密、吐鲁番、别失八里、撒马尔罕，历时250余日抵达帖木儿帝国都城哈烈（赫拉特），重开陆上丝绸之路，与郑和下西洋形成明代对外交流的海陆双璧。归国后著《西域行程记》《西域番国志》。",
         "description_en": "During the Yongle reign, Chen Cheng was dispatched on five missions to the Western Regions. In 1414, traveling with Li Xian and Li Da, he crossed Jiayuguan, Hami, Turpan, Beshbaliq and Samarkand over 250 days to reach Herat, capital of the Timurid Empire, reopening the overland Silk Road and forming a land-and-sea pair with Zheng He's voyages. He recorded the journey in his 'Itinerary' and 'Records of the Western Countries'.",
+        "significance": 4
+      },
+      {
+        "id": "hexi-campaign",
+        "name": "河西之战",
+        "name_en": "Battle of the Hexi Corridor",
+        "year": -121,
+        "display_year": "公元前121年",
+        "dynasty": "西汉",
+        "description": "霍去病两度率军出击河西，大败匈奴浑邪王、休屠王，夺取河西走廊。汉武帝遂设武威、张掖、酒泉、敦煌四郡，丝路东段咽喉自此畅通无阻。",
+        "description_en": "Huo Qubing twice campaigned in the Hexi Corridor, defeating the Xiongnu kings of Hunxie and Xiutu and seizing the corridor. Emperor Wu then established the four commanderies of Wuwei, Zhangye, Jiuquan and Dunhuang, opening the eastern throat of the Silk Road.",
+        "significance": 5
+      },
+      {
+        "id": "dayuan-campaign",
+        "name": "李广利伐大宛",
+        "name_en": "Li Guangli's Dayuan Campaign",
+        "year": -104,
+        "display_year": "公元前104 — 前102年",
+        "dynasty": "西汉",
+        "description": "汉武帝为求大宛汗血宝马，两度遣李广利远征。第一次失利，第二次攻破大宛，得良马三千余匹，西域诸国震动。此役劳民伤财，却确立了汉朝对西域的威慑。",
+        "description_en": "Emperor Wu twice sent Li Guangli to conquer Dayuan for its blood-sweating horses. The first expedition failed; the second broke Dayuan and won over three thousand fine horses, shaking the Western Regions. Costly, but it established Han deterrence there.",
         "significance": 4
       }
     ]
@@ -6291,6 +6436,96 @@
       "target": "samarkand",
       "relation": "粟特血统",
       "relation_en": "Sogdian Ancestry"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "huoqubing",
+      "relation": "任用",
+      "relation_en": "Appointed"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "wuwei",
+      "relation": "设郡",
+      "relation_en": "Established Commandery"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "zhangye",
+      "relation": "设郡",
+      "relation_en": "Established Commandery"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "jiuquan",
+      "relation": "设郡",
+      "relation_en": "Established Commandery"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "yumenguan",
+      "relation": "设关",
+      "relation_en": "Established Pass"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "yangguan",
+      "relation": "设关",
+      "relation_en": "Established Pass"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "hexi-campaign",
+      "relation": "下令",
+      "relation_en": "Ordered"
+    },
+    {
+      "source": "emperor-wu",
+      "target": "dayuan-campaign",
+      "relation": "下令",
+      "relation_en": "Ordered"
+    },
+    {
+      "source": "huoqubing",
+      "target": "hexi-campaign",
+      "relation": "指挥",
+      "relation_en": "Commanded"
+    },
+    {
+      "source": "huoqubing",
+      "target": "wuwei",
+      "relation": "夺取",
+      "relation_en": "Seized"
+    },
+    {
+      "source": "huoqubing",
+      "target": "zhangye",
+      "relation": "夺取",
+      "relation_en": "Seized"
+    },
+    {
+      "source": "huoqubing",
+      "target": "jiuquan",
+      "relation": "夺取",
+      "relation_en": "Seized"
+    },
+    {
+      "source": "huoqubing",
+      "target": "dunhuang",
+      "relation": "夺取",
+      "relation_en": "Seized"
+    },
+    {
+      "source": "li-guangli",
+      "target": "dayuan-campaign",
+      "relation": "指挥",
+      "relation_en": "Commanded"
+    },
+    {
+      "source": "dayuan-campaign",
+      "target": "dayuan",
+      "relation": "攻伐",
+      "relation_en": "Campaign Against"
     }
   ],
   "routes": [

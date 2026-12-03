@@ -1,6 +1,6 @@
 # 🐫 Silk Road · Interactive Knowledge Graph
 
-> **An open-source, interactive map of 2,000 years of East-West exchange.** 74 cities. 30 trade goods. 568 connections. 21 interactive stories. One JSON file drives it all.
+> **An open-source, interactive map of 2,000 years of East-West exchange.** 80 cities. 30 trade goods. 587 connections. 22 interactive stories. One JSON file drives it all.
 
 **[🌐 Live Demo](https://ScarlettLab2026.github.io/silk-road-2026)** · **[📂 Browse Data](./data/silk-road.json)** · **[🤝 Contribute](./CONTRIBUTING.md)**
 
@@ -10,18 +10,19 @@
 
 We broke down 2,000 years of Silk Road history into a structured knowledge graph. Every city, figure, trade good, and historical event is connected — and you can explore all of it interactively.
 
-**🗺️ Interactive Map** — 74 cities on real geographic coordinates across Eurasia, the Indian Ocean, and East Africa
+**🗺️ Interactive Map** — 80 cities on real geographic coordinates across Eurasia, the Indian Ocean, and East Africa
 
-**🕸️ Relationship Graph** — D3.js force-directed graph with 568 edges. Drag nodes, discover hidden connections
+**🕸️ Relationship Graph** — D3.js force-directed graph with 587 edges. Drag nodes, discover hidden connections
 
 **⏳ Dynasty Timeline** — Filter by dynasty (Han → Tang → Yuan → Ming). Map and data sync instantly
 
 **🎬 8 Animated Trade Routes** — Watch silk, paper, gunpowder, Buddhism, and tea travel across the map as golden pulse dots with voice narration
 
-**📖 21 Interactive Stories** — Follow 21 travelers chapter by chapter. The map flies to each location as the story unfolds. A few examples:
+**📖 22 Interactive Stories** — Follow 21 travelers chapter by chapter. The map flies to each location as the story unfolds. A few examples:
 
 | Story | Traveler | Route | Era | Color |
 |-------|----------|-------|-----|-------|
+| 👑 汉旗西指 | **Emperor Wu of Han (Liu Che)** | Chang'an → Hexi Corridor → Ferghana | 141 BCE | `#d1493b` Han Vermilion |
 | 📖 凿空西域 | **Zhang Qian** | Chang'an → Samarkand | 138 BCE | `#d4a853` Desert Gold |
 | 🪷 白绢扇归 | **Faxian** | Chang'an → India → Sri Lanka, at age 60 | 399 CE | `#5d8a7c` Ancient Green |
 | 🧘 万里求法 | **Xuanzang** | Chang'an → Nalanda → Chang'an, 17 years | 629 CE | `#c47a38` Buddhist Gold |
@@ -29,7 +30,7 @@ We broke down 2,000 years of Silk Road history into a structured knowledge graph
 | 🏛 东方见闻录 | **Marco Polo** | Venice → Khanbaliq → Venice, 24 years | 1271 CE | `#c2714e` Venetian Red |
 | 🏜 万里俘踪 | **Du Huan** | Talas → Baghdad → Africa → Guangzhou, 11 years as a war captive | 751 CE | `#b08040` Desert Bronze |
 
-**🔍 Full-text Search** — Search across 164 entities in Chinese and English
+**🔍 Full-text Search** — Search across 174 entities in Chinese and English
 
 **🌓 Bilingual** — Chinese / English toggle. All data, UI, and story text in both languages
 
@@ -37,13 +38,13 @@ We broke down 2,000 years of Silk Road history into a structured knowledge graph
 
 | Type | Count | Examples |
 |------|-------|----------|
-| 🏙 Cities | **74** | Chang'an, Samarkand, Baghdad, Venice, Mombasa, Lhasa, Herat |
-| 👤 Figures | **27** | Zhang Qian, Faxian, Xuanzang, Zheng He, Marco Polo, Chen Cheng |
+| 🏙 Cities | **80** | Chang'an, Samarkand, Baghdad, Venice, Mombasa, Lhasa, Herat |
+| 👤 Figures | **29** | Zhang Qian, Faxian, Xuanzang, Zheng He, Marco Polo, Chen Cheng |
 | 📦 Goods | **30** | Silk, paper, porcelain, tea, lapis lazuli, black pepper, musk |
-| ⚡ Events | **33** | Zhang Qian's Mission, Battle of Talas, Islam Eastward Spread, Tea Trade Boom |
-| 🔗 Edges | **568** | Every figure→city, goods→route, event→figure connection |
+| ⚡ Events | **35** | Zhang Qian's Mission, Battle of Talas, Islam Eastward Spread, Tea Trade Boom |
+| 🔗 Edges | **587** | Every figure→city, goods→route, event→figure connection |
 | 🎬 Routes | **8** | Silk Westward, Paper to Europe, Buddhism Eastward, Tea-Horse Road |
-| 📖 Stories | **6** | 7 chapters each, interactive map flyover narration |
+| 📖 Stories | **22** | 7 chapters each, interactive map flyover narration |
 
 ## Tech Stack
 
